@@ -1,0 +1,21 @@
+{
+  "name": "fc",
+  "version": "0.1.0",
+  "description": "Full Circle — React Feature Kit. Skills and workflows that take a React feature from idea to shipped, on Next.js and MUI.",
+  "author": {
+    "name": "Mo'ath Sandouka",
+    "email": "moathsandouka@gmail.com",
+    "url": "https://github.com/moath-sandouka"
+  },
+  "homepage": "https://github.com/moath-sandouka/full-circle-react",
+  "repository": "https://github.com/moath-sandouka/full-circle-react",
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "nextjs",
+    "mui",
+    "workflow",
+    "code-review",
+    "skills"
+  ]
+}

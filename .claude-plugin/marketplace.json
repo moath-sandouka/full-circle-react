@@ -1,0 +1,15 @@
+{
+  "name": "full-circle",
+  "description": "Full Circle — React Feature Kit: skills and workflows for building React features on Next.js and MUI, from idea to shipped.",
+  "owner": {
+    "name": "Mo'ath Sandouka",
+    "email": "moathsandouka@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "fc",
+      "source": "./",
+      "description": "Full Circle — React Feature Kit: from idea to shipped, full circle."
+    }
+  ]
+}

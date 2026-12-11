@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "pinned": "2026-12-11",
+  "sources": {
+    "@mui/material": { "version": "9.6.0", "repo": "https://github.com/mui/material-ui", "tag": "v9.6.0" },
+    "@mui/x": { "version": "9.19.0", "repo": "https://github.com/mui/mui-x", "tag": "v9.19.0" },
+    "next": { "version": "16.5.1", "repo": "https://github.com/vercel/next.js", "tag": "v16.5.1" }
+  }
+}

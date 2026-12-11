@@ -1,0 +1,12 @@
+{
+  "salt": "fc-term:",
+  "note": "SHA-256 of salt + lowercase term. Terms are never stored in plain text.",
+  "hashes": [
+    "664a91b18b952684790a64ad12d0bedc0cd2767d9a609e6d730762831ff0faff",
+    "871ee60a1adcf81774106dc0e87d38e4a77677fe8f46327267a55e2edbbcfe88",
+    "8fda39e628e367f32f4498be8b69eb31176bddf613e0a284177dd6537aac6b37",
+    "c74b0d311e5fd8d7d87d155b56719e69e1b0d14a985528e8d3ad338393a274ef",
+    "d0bd73ae68c8371c6ed9698da8f337d6b2768f0ec388409f785473884e953c91",
+    "de7606742ddbbb27e2ad0057f35678e4682ea155a19f345d3c537363b5b4669d"
+  ]
+}
