@@ -14,7 +14,9 @@
     "node": ">=20"
   },
   "scripts": {
+    "test": "node --test \"scripts/**/*.test.mjs\"",
     "term-check": "node scripts/term-check.mjs --all",
+    "check-profile": "node scripts/profile/check-profile.mjs examples/profile.yaml --no-package",
     "hooks": "git config core.hooksPath .githooks"
   }
 }

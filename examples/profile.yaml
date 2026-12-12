@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/moath-sandouka/full-circle-react/main/schema/profile.schema.json
+#
+# Full Circle project profile: .claude/kit/profile.yaml
+# Every kit skill reads this file. /fc:new writes it; check it with:
+#   node <kit>/scripts/profile/check-profile.mjs
+version: 1
+
+project:
+  name: shop-admin
+  description: Back-office app for orders
+  portfolio: true               # public portfolio piece: enables the case-study write-up
+
+framework: { kind: nextjs, version: 16, router: app }   # kind: nextjs | vite; router (Next.js only): app | pages
+react: { version: 19, compiler: true }
+language: { typescript: true, strict: true }
+
+mui:
+  material: 9                   # @mui/material major
+  x:
+    version: 9
+    plan: community             # community | pro | premium: generators never use a feature above this
+    packages: [data-grid, date-pickers]
+  icons: "@mui/icons-material"
+  styling: sx-and-styled        # sx-and-styled | css-modules | tailwind (through CSS cascade layers)
+  theme: { file: src/theme.ts, cssVariables: true, colorSchemes: [light, dark] }
+  dates: { adapter: date-fns }  # date-fns | dayjs | luxon | moment | none
+
+officialSkills: { install: plugin, required: [mui, nextjs] }   # installed beside the kit, never copied in
+agents: { primary: AGENTS.md, claude: import }                 # CLAUDE.md imports @AGENTS.md
+
+state:
+  server: server-first          # Server Components + Server Actions; TanStack Query for client-heavy screens
+  client: per-feature           # design-doc picks the lowest rung of the state ladder that fits
+
+forms: { library: react-hook-form, schema: zod }
+api: { client: fetch, codegen: null, errors: { mapApiError: src/lib/api-error.ts } }
+feedback: { notify: notistack } # notistack | mui-snackbar | custom
+i18n: { library: none }         # none | next-intl | react-i18next
+
+testing:
+  depth: thorough               # lean | balanced | thorough
+  unit: vitest
+  dom: rtl
+  mocks: msw
+  e2e: playwright               # runs against each pull request's Vercel preview
+  a11y: axe
+  visual: playwright-screenshots
+  coverage: { min: 80 }         # enforced in CI
+  layout: colocated
+
+commands:
+  install: pnpm install
+  dev: pnpm dev
+  build: pnpm build
+  typecheck: pnpm tsc --noEmit
+  test: pnpm vitest run
+  e2e: pnpm playwright test
+  lint: pnpm lint
+
+vcs: { host: github, defaultBranch: main, cli: gh }
+tracker: { kind: github-issues }  # github-issues | none
+deploy: { host: vercel, previews: true }
+design: { source: figma }         # figma | sketches | none
+
+paths:
+  app: src/app
+  features: src/features
+  shared: src/components
+  artifacts: .ai/features       # requirements, design docs and task files
+  aliases: { "@/": src/ }
+
+review: { externalBots: [], effort: auto }

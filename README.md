@@ -22,6 +22,16 @@ Full Circle is a set of Claude Code skills and workflows that take a React featu
 - **One profile per project.** `.claude/kit/profile.yaml` sets the stack, conventions and testing depth; skills read it instead of guessing.
 - **Evidence over opinion.** Reviews report only findings that pass verification, with a mechanical verdict.
 
+## Project profile
+
+Each project keeps one profile at `.claude/kit/profile.yaml`. Check it with:
+
+```sh
+node <kit>/scripts/profile/check-profile.mjs
+```
+
+It validates the file against `schema/profile.schema.json`, catches settings that contradict each other (a paid MUI X package on the community plan, thorough testing without screenshot tests), and compares the profile with the project's `package.json`. Errors exit with code 1, so skills and CI can stop on them.
+
 ## Install
 
 ```sh
@@ -34,15 +44,17 @@ Full Circle is a set of Claude Code skills and workflows that take a React featu
 | Folder | Holds |
 |---|---|
 | `.claude-plugin/` | Plugin and marketplace manifests |
+| `schema/` | `profile.schema.json`, the format of a project profile |
+| `examples/` | `profile.yaml`, the default profile `/fc:new` starts from |
 | `skills/` | One folder per skill (`SKILL.md` plus references and scripts) |
 | `rules/` | Standards packs, `routing.json` and `sources.lock.json` |
-| `scripts/` | Kit-level scripts, including the Rule 1 term check |
+| `scripts/` | Kit-level scripts: the Rule 1 term check and the profile checker |
 | `evals/` | The reference app with planted defects, used to prove each skill works |
 | `docs/` | Design notes for the kit itself |
 
 ## Contributing to the kit
 
-Run `npm run hooks` once after cloning. It enables the pre-commit and commit-msg hooks that run the term check; CI runs it again on every push.
+Run `npm run hooks` once after cloning, and `npm test` to run the kit's tests (Node 20+, no dependencies). It enables the pre-commit and commit-msg hooks that run the term check; CI runs it again on every push.
 
 ## License
 

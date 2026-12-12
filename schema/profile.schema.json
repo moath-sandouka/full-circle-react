@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/moath-sandouka/full-circle-react/schema/profile.schema.json",
+  "title": "Full Circle project profile",
+  "description": "One per project at .claude/kit/profile.yaml. Every Full Circle skill reads it instead of guessing the stack.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "project", "framework", "react", "language", "mui", "state", "testing", "commands", "vcs", "paths"],
+  "properties": {
+    "version": { "description": "Profile format version.", "const": 1 },
+
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Kebab-case project name." },
+        "description": { "type": "string" },
+        "portfolio": { "type": "boolean", "description": "Public portfolio piece: enables case-study and stricter README checks." }
+      }
+    },
+
+    "framework": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "version"],
+      "properties": {
+        "kind": { "enum": ["nextjs", "vite"] },
+        "version": { "type": "integer", "minimum": 1, "description": "Major version of next or vite." },
+        "router": { "enum": ["app", "pages"], "description": "Next.js only." }
+      }
+    },
+
+    "react": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 18 },
+        "compiler": { "type": "boolean", "description": "React Compiler enabled." }
+      }
+    },
+
+    "language": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typescript"],
+      "properties": {
+        "typescript": { "type": "boolean" },
+        "strict": { "type": "boolean" }
+      }
+    },
+
+    "mui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["material", "styling"],
+      "properties": {
+        "material": { "type": "integer", "minimum": 5, "description": "@mui/material major version." },
+        "x": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "plan"],
+          "properties": {
+            "version": { "type": "integer", "minimum": 5 },
+            "plan": { "enum": ["community", "pro", "premium"], "description": "Highest MUI X license the project holds. Generators never use a feature above it." },
+            "packages": {
+              "type": "array",
+              "uniqueItems": true,
+              "description": "MUI X packages in use. The -pro and -premium packages need that plan.",
+              "items": {
+                "enum": [
+                  "data-grid", "data-grid-pro", "data-grid-premium",
+                  "date-pickers", "date-pickers-pro",
+                  "charts", "charts-pro", "charts-premium",
+                  "tree-view", "tree-view-pro",
+                  "scheduler", "scheduler-premium",
+                  "chat"
+                ]
+              }
+            }
+          }
+        },
+        "icons": { "enum": ["@mui/icons-material", "none"] },
+        "styling": { "enum": ["sx-and-styled", "css-modules", "tailwind"], "description": "tailwind means Tailwind CSS beside MUI through CSS cascade layers." },
+        "theme": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "file": { "type": "string" },
+            "cssVariables": { "type": "boolean" },
+            "colorSchemes": { "type": "array", "uniqueItems": true, "minItems": 1, "items": { "enum": ["light", "dark"] } }
+          }
+        },
+        "dates": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "adapter": { "enum": ["date-fns", "dayjs", "luxon", "moment", "none"] }
+          }
+        }
+      }
+    },
+
+    "officialSkills": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "install": { "const": "plugin", "description": "Official skills are installed as plugins beside the kit, never copied in." },
+        "required": { "type": "array", "uniqueItems": true, "items": { "enum": ["mui", "nextjs"] } }
+      }
+    },
+
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary": { "const": "AGENTS.md" },
+        "claude": { "enum": ["import", "none"], "description": "import: CLAUDE.md is @AGENTS.md plus Claude-only notes." }
+      }
+    },
+
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["server", "client"],
+      "properties": {
+        "server": { "enum": ["server-first", "client-query"], "description": "server-first: Server Components and Server Actions, TanStack Query for client-heavy screens. client-query: TanStack Query for all server data." },
+        "client": { "enum": ["per-feature", "context", "zustand", "redux-toolkit"], "description": "per-feature: design-doc picks the lowest rung of the state ladder that fits each feature." }
+      }
+    },
+
+    "forms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "library": { "enum": ["react-hook-form", "none"] },
+        "schema": { "enum": ["zod", "none"] }
+      }
+    },
+
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "client": { "enum": ["fetch", "axios"] },
+        "codegen": { "enum": ["openapi-typescript", "orval", null] },
+        "errors": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mapApiError": { "type": "string", "description": "File that turns API errors into user-facing messages." }
+          }
+        }
+      }
+    },
+
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "notify": { "enum": ["notistack", "mui-snackbar", "custom"] }
+      }
+    },
+
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "library": { "enum": ["none", "next-intl", "react-i18next"] }
+      }
+    },
+
+    "testing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["depth", "unit"],
+      "properties": {
+        "depth": { "enum": ["lean", "balanced", "thorough"] },
+        "unit": { "enum": ["vitest", "jest"] },
+        "dom": { "enum": ["rtl", "none"] },
+        "mocks": { "enum": ["msw", "none"] },
+        "e2e": { "enum": ["playwright", "none"] },
+        "a11y": { "enum": ["axe", "none"] },
+        "visual": { "enum": ["playwright-screenshots", "none"] },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": { "type": "integer", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "layout": { "enum": ["colocated", "separate"] }
+      }
+    },
+
+    "commands": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["install", "dev", "test"],
+      "properties": {
+        "install": { "type": "string", "minLength": 1 },
+        "dev": { "type": "string", "minLength": 1 },
+        "build": { "type": "string", "minLength": 1 },
+        "typecheck": { "type": "string", "minLength": 1 },
+        "test": { "type": "string", "minLength": 1 },
+        "e2e": { "type": "string", "minLength": 1 },
+        "lint": { "type": "string", "minLength": 1 }
+      }
+    },
+
+    "vcs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "defaultBranch"],
+      "properties": {
+        "host": { "enum": ["github", "gitlab", "none"] },
+        "defaultBranch": { "type": "string", "minLength": 1 },
+        "cli": { "enum": ["gh", "glab", "none"] }
+      }
+    },
+
+    "tracker": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["github-issues", "none"] }
+      }
+    },
+
+    "deploy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "host": { "enum": ["vercel", "none"] },
+        "previews": { "type": "boolean" }
+      }
+    },
+
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source": { "enum": ["figma", "sketches", "none"] }
+      }
+    },
+
+    "paths": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["features", "shared"],
+      "properties": {
+        "app": { "type": "string" },
+        "features": { "type": "string" },
+        "shared": { "type": "string" },
+        "artifacts": { "type": "string", "description": "Where skills write requirements, design docs and task files." },
+        "aliases": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "externalBots": { "type": "array", "items": { "type": "string" } },
+        "effort": { "enum": ["auto", "low", "medium", "high"] }
+      }
+    }
+  }
+}
